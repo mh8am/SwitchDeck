@@ -27,6 +27,9 @@ async function refresh() {
   if (store.snapshot.platform !== "windows") {
     document.querySelectorAll<HTMLOptionElement>("option[data-win-only]").forEach((o) => (o.disabled = true));
   }
+  // The Microsoft Store version is updated by the Store and can't register itself to start with Windows.
+  $("check-update").classList.toggle("hidden", store.snapshot.packaged);
+  $("autostart-row").classList.toggle("hidden", store.snapshot.packaged);
   if (!selected()) store.selectedId = store.snapshot.accounts[0]?.id ?? null;
   renderAll();
 }

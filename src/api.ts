@@ -63,6 +63,8 @@ export interface Snapshot {
   autostart: boolean;
   locked: boolean;
   platform: string;
+  /** Running from the Microsoft Store: the Store updates the app, so no in-app updates or autostart. */
+  packaged: boolean;
 }
 
 export interface SessionStatus {

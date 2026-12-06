@@ -210,3 +210,6 @@ button.link:hover:not(:disabled) { color: var(--text); }
 .game-toggle:hover { color: var(--text); border-color: var(--muted); }
 .game-toggle:has(input:checked) { color: var(--text); border-color: var(--accent); background: #ff465526; box-shadow: inset 0 0 0 1px var(--accent); }
 .game-toggle:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* A dialog taller than the window scrolls instead of being cut off. */
+dialog { max-height: calc(100vh - 24px); overflow-y: auto; }

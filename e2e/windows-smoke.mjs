@@ -86,8 +86,10 @@ const expectText = async (selector, re, timeout = 15000) => {
 try {
   await waitForDebugPort();
   browser = await chromium.connectOverCDP(`http://127.0.0.1:${PORT}`);
-  for (let i = 0; i < 60 && !page; i++) {
-    page = browser.contexts()[0]?.pages().find((p) => !p.url().startsWith("devtools"));
+  // The app's own page, not about:blank or a helper page that exists for a moment at startup.
+  const isApp = (p) => /^https?:\/\/(tauri\.localhost|localhost)/.test(p.url());
+  for (let i = 0; i < 120 && !page; i++) {
+    page = browser.contexts().flatMap((c) => c.pages()).find(isApp);
     if (!page) await sleep(500);
   }
   if (!page) throw new Error("No app window found.");

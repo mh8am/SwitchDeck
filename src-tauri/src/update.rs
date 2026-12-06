@@ -95,6 +95,10 @@ async fn fetch_policy() -> Result<Policy, String> {
 #[tauri::command]
 pub async fn check_update(app: AppHandle, state: State<'_, AppState>) -> AppResult<UpdateInfo> {
     let current = app.package_info().version.to_string();
+    // The Store updates its own copy, so there is nothing to offer or to enforce here.
+    if crate::package::is_packaged() {
+        return Ok(UpdateInfo { current: current.clone(), latest: current, available: false, mandatory: false, message: None, notes: None });
+    }
     let policy = fetch_policy().await.map_err(|e| AppError::Unknown(format!("Could not check for updates ({e}).")))?;
     let mut info = evaluate(&current, &policy);
     if info.available {
@@ -113,6 +117,9 @@ struct UpdateProgress {
 /// Downloads the latest version, installs it and restarts the app.
 #[tauri::command]
 pub async fn install_update(app: AppHandle) -> AppResult<()> {
+    if crate::package::is_packaged() {
+        return Err(AppError::Unknown("This copy is updated by the Microsoft Store.".into()));
+    }
     let fail = |e: String| AppError::Unknown(format!("The update could not be installed ({e}). Download it from the Releases page instead."));
     let policy = fetch_policy().await.map_err(fail)?;
     let version = policy.latest.trim_start_matches('v');

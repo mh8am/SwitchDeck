@@ -28,6 +28,8 @@ pub struct Snapshot {
     autostart: bool,
     locked: bool,
     platform: &'static str,
+    /// Running from the Microsoft Store: the Store updates the app, not SwitchDeck.
+    packaged: bool,
 }
 
 #[tauri::command]
@@ -39,6 +41,7 @@ pub fn get_state(app: AppHandle, state: State<'_, AppState>) -> Snapshot {
         autostart: app.autolaunch().is_enabled().unwrap_or(false),
         locked,
         platform: std::env::consts::OS,
+        packaged: crate::package::is_packaged(),
     }
 }
 

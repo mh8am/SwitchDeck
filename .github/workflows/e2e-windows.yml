@@ -4,6 +4,7 @@ name: E2E (Windows)
 # window buttons, accounts in Credential Manager, right-click menu, backup, PIN lock, languages.
 on:
   push:
+    branches: ["**"]   # not tags: publishing a release creates a tag and needs no extra run
     paths: ["src/**", "src-tauri/**", "e2e/**", "index.html", "package*.json", "vite.config.ts", ".github/workflows/e2e-windows.yml"]
   workflow_dispatch:
 

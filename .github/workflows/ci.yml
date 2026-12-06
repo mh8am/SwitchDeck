@@ -3,6 +3,7 @@ name: CI
 # Fast checks on every push and pull request. Releases are built by release.yml.
 on:
   push:
+    branches: ["**"]   # not tags: publishing a release creates a tag and needs no extra run
   pull_request:
 
 jobs:

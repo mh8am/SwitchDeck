@@ -8,6 +8,7 @@ mod state;
 mod tray;
 mod backup;
 mod os_auth;
+mod package;
 mod stats;
 mod update;
 mod vault;

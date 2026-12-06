@@ -120,6 +120,24 @@ for (const lang of LANGS) {
   check(errors.length === 0, `[${lang}] no page errors${errors.length ? `: ${errors.join(" | ")}` : ""}`);
   await page.close();
 }
+// The Microsoft Store version: no in-app updates and no "start with my computer" (the Store handles both).
+{
+  const page = await browser.newPage({ viewport: { width: 1180, height: 760 } });
+  await page.goto(`${URL}?packaged=1`);
+  await page.waitForSelector(".tile");
+  await page.click("#open-settings");
+  check(!(await page.locator("#check-update").isVisible()), "[store] no 'Check for updates' button");
+  check(!(await page.locator("#autostart-row").isVisible()), "[store] no autostart option");
+  await page.close();
+  const normal = await browser.newPage({ viewport: { width: 1180, height: 760 } });
+  await normal.goto(URL);
+  await normal.waitForSelector(".tile");
+  await normal.click("#open-settings");
+  check(await normal.locator("#check-update").isVisible(), "[normal] 'Check for updates' is shown");
+  check(await normal.locator("#autostart-row").isVisible(), "[normal] autostart option is shown");
+  await normal.close();
+}
+
 await browser.close();
 
 if (failures.length) {
