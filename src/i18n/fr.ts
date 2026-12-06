@@ -126,6 +126,7 @@ export const fr: Record<Key, string> = {
 
   "toast.signed_in": "Vous êtes connecté en tant que {name}. Bonne partie !",
   "toast.logged_out": "Vous vous êtes déconnecté du Riot Client. Qui joue ensuite ?",
+  "toast.game_closed": "Le jeu est fermé. Vous êtes toujours connecté en tant que {name} : choisissez un autre jeu ou changez de compte.",
   "toast.dismiss": "Fermer",
 
   "account.add": "Ajouter un compte",
@@ -155,6 +156,7 @@ export const fr: Record<Key, string> = {
   "settings.language": "Langue",
   "settings.launch": "Le double-clic, Entrée et la barre des tâches lancent le jeu principal du compte",
   "settings.show_on_logout": "Ouvrir cette app quand je me déconnecte du Riot Client",
+  "settings.show_on_game_exit": "Ouvrir cette app quand je ferme un jeu (le compte reste connecté)",
   "settings.autostart": "Démarrer avec l'ordinateur (dans la barre des tâches)",
   "settings.stats": "Envoyer des statistiques anonymes (installation, démarrage, résultats des changements et plantages ; aucune donnée de compte)",
   "settings.ranks_privacy": "La recherche des rangs envoie le Riot ID et la région de chaque compte à op.gg. Les mots de passe et noms d'utilisateur ne sont jamais envoyés.",

@@ -287,6 +287,7 @@ pub fn set_valorant_key(key: String, state: State<'_, AppState>) -> AppResult<()
 pub fn update_settings(
     launch_game_after_login: bool,
     show_on_logout: bool,
+    show_on_game_exit: bool,
     autostart: bool,
     usage_stats: bool,
     auto_lock_minutes: u32,
@@ -297,6 +298,7 @@ pub fn update_settings(
     let mut s = state.settings.lock().unwrap();
     s.launch_game_after_login = launch_game_after_login;
     s.show_on_logout = show_on_logout;
+    s.show_on_game_exit = show_on_game_exit;
     s.usage_stats = usage_stats;
     s.auto_lock_minutes = auto_lock_minutes.min(24 * 60);
     stats::set_enabled(usage_stats);

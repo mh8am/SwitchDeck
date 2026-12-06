@@ -126,6 +126,7 @@ export const ko: Record<Key, string> = {
 
   "toast.signed_in": "{name}(으)로 로그인했습니다. 좋은 게임 되세요!",
   "toast.logged_out": "Riot Client에서 로그아웃했습니다. 다음은 누가 플레이하나요?",
+  "toast.game_closed": "게임이 종료되었습니다. 계속 {name}(으)로 로그인되어 있습니다. 다른 게임을 고르거나 계정을 전환하세요.",
   "toast.dismiss": "닫기",
 
   "account.add": "계정 추가",
@@ -155,6 +156,7 @@ export const ko: Record<Key, string> = {
   "settings.language": "언어",
   "settings.launch": "더블클릭, Enter, 트레이는 계정의 주 게임을 실행합니다",
   "settings.show_on_logout": "Riot Client에서 로그아웃하면 이 앱 열기",
+  "settings.show_on_game_exit": "게임을 닫으면 이 앱 열기 (계정은 로그인 상태로 유지)",
   "settings.autostart": "컴퓨터 시작 시 실행 (트레이)",
   "settings.stats": "익명 사용 통계 보내기 (설치, 실행, 전환 결과 및 오류; 계정 정보 없음)",
   "settings.ranks_privacy": "티어 조회 시 각 계정의 Riot ID와 지역이 op.gg로 전송됩니다. 비밀번호와 사용자 이름은 전송되지 않습니다.",

@@ -47,9 +47,15 @@ pub fn show_main(app: &AppHandle) {
     }
 }
 
+/// A game was running at the last look and is gone now.
+pub fn game_just_closed(was_running: bool, is_running: bool) -> bool {
+    was_running && !is_running
+}
+
 pub fn spawn(app: AppHandle) {
     tauri::async_runtime::spawn(async move {
         let mut last: Option<SessionStatus> = None;
+        let mut game_was_running = false;
         let mut next_capture = Instant::now();
         loop {
             let now = current_status().await;
@@ -78,6 +84,22 @@ pub fn spawn(app: AppHandle) {
                     crate::tray::refresh(&app);
                 }
             }
+            // Closing a game (Exit, not Sign out) leaves the account signed in: bring this app
+            // forward so the next game or account is one click away. Only looked at while signed in.
+            if last.as_ref().is_some_and(|l| l.signed_in) {
+                let running = tokio::task::spawn_blocking(crate::riot::process::game_running).await.unwrap_or(false);
+                let state = app.state::<AppState>();
+                if game_just_closed(game_was_running, running)
+                    && !state.switching.load(Ordering::SeqCst)
+                    && state.settings.lock().unwrap().show_on_game_exit
+                {
+                    show_main(&app);
+                    let _ = app.emit("riot://game-closed", last.as_ref());
+                }
+                game_was_running = running;
+            } else {
+                game_was_running = false;
+            }
             // Read bans and decay when someone signs in, then once a minute.
             if !last.as_ref().is_some_and(|l| l.signed_in) {
                 next_capture = Instant::now();
@@ -94,4 +116,17 @@ pub fn spawn(app: AppHandle) {
             tokio::time::sleep(Duration::from_millis(2500)).await;
         }
     });
+}
+
+#[cfg(test)]
+mod tests {
+    use super::game_just_closed;
+
+    #[test]
+    fn only_a_game_going_from_running_to_gone_counts() {
+        assert!(game_just_closed(true, false));
+        assert!(!game_just_closed(false, false));
+        assert!(!game_just_closed(true, true));
+        assert!(!game_just_closed(false, true));
+    }
 }

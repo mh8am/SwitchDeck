@@ -12,6 +12,9 @@ pub struct Settings {
     pub launch_game_after_login: bool,
     /// Show the app when the user signs out of the Riot Client.
     pub show_on_logout: bool,
+    /// Bring this app forward when the game is closed but the account stays signed in.
+    #[serde(default = "yes")]
+    pub show_on_game_exit: bool,
     /// The key itself is in the OS secure store.
     #[serde(default)]
     pub has_valorant_key: bool,
@@ -54,6 +57,7 @@ impl Default for Settings {
         Self {
             launch_game_after_login: true,
             show_on_logout: true,
+            show_on_game_exit: true,
             has_valorant_key: false,
             pin_hash: None,
             usage_stats: true,
@@ -71,6 +75,7 @@ impl Default for Settings {
 pub struct PublicSettings {
     pub launch_game_after_login: bool,
     pub show_on_logout: bool,
+    pub show_on_game_exit: bool,
     pub has_pin: bool,
     pub has_valorant_key: bool,
     pub usage_stats: bool,
@@ -99,6 +104,7 @@ impl Settings {
         PublicSettings {
             launch_game_after_login: self.launch_game_after_login,
             show_on_logout: self.show_on_logout,
+            show_on_game_exit: self.show_on_game_exit,
             has_pin: self.pin_hash.is_some(),
             has_valorant_key: self.has_valorant_key,
             usage_stats: self.usage_stats,

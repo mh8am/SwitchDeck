@@ -81,6 +81,7 @@ export function initSettings(reloadState: () => Promise<void>, onLanguageChange:
     const s = store.snapshot.settings;
     f.launch_game_after_login.checked = s.launch_game_after_login;
     f.show_on_logout.checked = s.show_on_logout;
+    f.show_on_game_exit.checked = s.show_on_game_exit;
     f.autostart.checked = store.snapshot.autostart;
     f.usage_stats.checked = s.usage_stats;
     fillLanguageSelect();
@@ -105,6 +106,7 @@ export function initSettings(reloadState: () => Promise<void>, onLanguageChange:
       await api.saveSettings({
         launchGameAfterLogin: f.launch_game_after_login.checked,
         showOnLogout: f.show_on_logout.checked,
+        showOnGameExit: f.show_on_game_exit.checked,
         autostart: f.autostart.checked,
         usageStats: f.usage_stats.checked,
         autoLockMinutes: Number($<HTMLSelectElement>("auto-lock").value),

@@ -232,16 +232,45 @@ async fn window_args(lock: &Lockfile, api: &LocalApi) -> AppResult<(PathBuf, Vec
 /// Restarts the client service, signs `username` in and returns the API of that
 /// session. With `show_window` false the client stays in the background after a
 /// successful sign-in, ready to launch a game. On failure it is always reopened.
+/// A Riot Client that is already running without a window, e.g. left behind after a game was
+/// started from here and then closed. Reusing it saves closing it and waiting for it to disappear.
+async fn reusable_headless_client() -> Option<(Lockfile, LocalApi)> {
+    if process::window_running() {
+        return None; // a normal client window is open: that one is restarted the usual way
+    }
+    let lock = Lockfile::read()?;
+    let api = LocalApi::new(&lock).ok()?;
+    api.ping().await.then_some((lock, api))
+}
+
 pub async fn sign_in(
     username: &str,
     password: &str,
     show_window: bool,
     step: Step<'_>,
 ) -> AppResult<(LocalApi, SignedInUser)> {
-    let services = paths::client_services().ok_or(AppError::ClientNotInstalled)?;
     step("preparing", "Preparing the Riot Client…");
+    if let Some(reused) = reusable_headless_client().await {
+        match sign_in_with(reused, username, password, show_window, step).await {
+            // Anything wrong with the reused client: start over with a fresh one, once.
+            Err(AppError::ClientNotResponding | AppError::RendererFailed(_)) => {}
+            done => return done,
+        }
+    }
+    let services = paths::client_services().ok_or(AppError::ClientNotInstalled)?;
+    let started = start_headless(&services).await?;
+    sign_in_with(started, username, password, show_window, step).await
+}
+
+async fn sign_in_with(
+    (lock, api): (Lockfile, LocalApi),
+    username: &str,
+    password: &str,
+    show_window: bool,
+    step: Step<'_>,
+) -> AppResult<(LocalApi, SignedInUser)> {
+    let services = paths::client_services().ok_or(AppError::ClientNotInstalled)?;
     let mut window = DebugWindow::new(&services);
-    let (lock, api) = start_headless(&services).await?;
     if let Ok(Some(user)) = api.signed_in_user().await {
         // A "stay signed in" session came back.
         if user.username.as_deref().is_some_and(|u| u.eq_ignore_ascii_case(username)) {

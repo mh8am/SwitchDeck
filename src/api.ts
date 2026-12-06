@@ -50,6 +50,7 @@ export interface AccountInput {
 export interface Settings {
   launch_game_after_login: boolean;
   show_on_logout: boolean;
+  show_on_game_exit: boolean;
   has_pin: boolean;
   has_valorant_key: boolean;
   usage_stats: boolean;
@@ -112,6 +113,7 @@ export const api = {
   saveSettings: (s: {
     launchGameAfterLogin: boolean;
     showOnLogout: boolean;
+    showOnGameExit: boolean;
     autostart: boolean;
     usageStats: boolean;
     autoLockMinutes: number;
@@ -141,6 +143,7 @@ export const events = {
   onSession: (f: (s: SessionStatus) => void) => listen<SessionStatus>("riot://session", (e) => f(e.payload)),
   onProgress: (f: (p: Progress) => void) => listen<Progress>("riot://progress", (e) => f(e.payload)),
   onLoggedOut: (f: () => void) => listen("riot://logged-out", () => f()),
+  onGameClosed: (f: (s: SessionStatus | null) => void) => listen<SessionStatus | null>("riot://game-closed", (e) => f(e.payload)),
   onSwitchStarted: (f: (id: string) => void) => listen<string>("switch://started", (e) => f(e.payload)),
   onSwitchFinished: (f: (r: SwitchFinished) => void) => listen<SwitchFinished>("switch://finished", (e) => f(e.payload)),
   onUpdateProgress: (f: (p: { downloaded: number; total: number | null }) => void) =>

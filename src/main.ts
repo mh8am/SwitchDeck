@@ -85,6 +85,12 @@ events.onAccountsChanged(async () => {
   void refreshStaleRanks();
 });
 events.onLoggedOut(() => toast(t("toast.logged_out"), "info"));
+events.onGameClosed(async (session) => {
+  // The game was closed but the account is still signed in: show who, and the buttons are ready.
+  await refresh();
+  const name = session?.riot_id ?? session?.username ?? "";
+  toast(t("toast.game_closed", { name }), "info");
+});
 
 await refresh();
 setSession(await api.status());

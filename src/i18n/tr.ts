@@ -126,6 +126,7 @@ export const tr: Record<Key, string> = {
 
   "toast.signed_in": "{name} olarak oturum açtın. İyi oyunlar!",
   "toast.logged_out": "Riot Client'tan çıkış yaptın. Sırada kim oynuyor?",
+  "toast.game_closed": "Oyun kapandı. Hâlâ {name} olarak oturumdasın: başka bir oyun seç veya hesap değiştir.",
   "toast.dismiss": "Kapat",
 
   "account.add": "Hesap ekle",
@@ -155,6 +156,7 @@ export const tr: Record<Key, string> = {
   "settings.language": "Dil",
   "settings.launch": "Çift tıklama, Enter ve tepsi hesabın ana oyununu başlatır",
   "settings.show_on_logout": "Riot Client'tan çıkış yapınca bu uygulamayı aç",
+  "settings.show_on_game_exit": "Bir oyunu kapattığımda bu uygulamayı aç (hesap açık kalır)",
   "settings.autostart": "Bilgisayarla birlikte başlat (bildirim alanında)",
   "settings.stats": "Anonim kullanım istatistikleri gönder (kurulum, açılış, geçiş sonuçları ve çökmeler; hesap verisi yok)",
   "settings.ranks_privacy": "Rütbe sorguları her hesabın Riot ID'sini ve bölgesini op.gg'ye gönderir. Parolalar ve kullanıcı adları asla gönderilmez.",

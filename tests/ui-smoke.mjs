@@ -43,6 +43,17 @@ for (const lang of LANGS) {
   check(await page.locator("#detail").isVisible(), `[${lang}] detail panel opens`);
   check((await page.locator("#detail-notes").textContent())?.includes("ranked only"), `[${lang}] notes show in the panel`);
 
+  // When a game is closed but the account stays signed in, the app says so and keeps the buttons ready.
+  await page.evaluate(() =>
+    window.__TAURI_INTERNALS__.invoke("plugin:event|emit", {
+      event: "riot://game-closed",
+      payload: { client_running: true, signed_in: true, username: "sample_lol", riot_id: "Sample#EUW" },
+    }),
+  );
+  await page.waitForFunction(() => /Sample#EUW/.test(document.getElementById("banner-text")?.textContent ?? ""));
+  check((await page.locator("#play-games .game-btn:not(:disabled)").count()) >= 1, `[${lang}] after a game closes, the game buttons are ready`);
+  await page.waitForTimeout(100);
+
   // One square button per game this account plays (Ranked League plays three), the main one marked.
   const games = await page.locator("#play-games .game-btn").evaluateAll((b) => b.map((x) => [x.dataset.game, x.classList.contains("main")]));
   check(

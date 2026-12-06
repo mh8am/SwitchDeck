@@ -125,6 +125,7 @@ export const en = {
 
   "toast.signed_in": "You're signed in as {name}. Have a good game!",
   "toast.logged_out": "You signed out of the Riot Client. Who's playing next?",
+  "toast.game_closed": "The game closed. You're still signed in as {name}: pick another game or switch account.",
   "toast.dismiss": "Dismiss",
 
   "account.add": "Add account",
@@ -154,6 +155,7 @@ export const en = {
   "settings.language": "Language",
   "settings.launch": "Double-click, Enter and the tray start the account's main game",
   "settings.show_on_logout": "Open this app when I sign out of the Riot Client",
+  "settings.show_on_game_exit": "Open this app when I close a game (the account stays signed in)",
   "settings.autostart": "Start with my computer (in the tray)",
   "settings.stats": "Send anonymous usage stats (install, app start, switch results and crashes; no account data)",
   "settings.ranks_privacy": "Rank lookups send each account's Riot ID and region to op.gg. Passwords and usernames are never sent.",

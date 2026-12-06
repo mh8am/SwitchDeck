@@ -14,7 +14,7 @@ export function install() {
   mockIPC(
     (cmd, args) => {
       if (cmd === "get_state")
-        return { accounts, settings: { launch_game_after_login: true, show_on_logout: true, has_pin: false, has_valorant_key: false, usage_stats: true, auto_lock_minutes: 15 }, autostart: false, locked: false, platform: "windows" };
+        return { accounts, settings: { launch_game_after_login: true, show_on_logout: true, show_on_game_exit: true, has_pin: false, has_valorant_key: false, usage_stats: true, auto_lock_minutes: 15 }, autostart: false, locked: false, platform: "windows" };
       if (cmd === "check_update") return { current: "0.1.4", latest: "0.1.5", available: true, mandatory: false, message: null, notes: "- Tray quick-switch\n- Encrypted backups" };
       if (cmd === "plugin:app|version") return "0.1.5";
       if (cmd === "riot_status") return { client_running: true, signed_in: true, username: "sample_lol", riot_id: "Sample#EUW" };
