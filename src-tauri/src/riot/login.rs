@@ -52,10 +52,6 @@ pub async fn switch_to(
     if paths::client_services().is_none() {
         return Err(AppError::ClientNotInstalled);
     }
-    if process::game_running() {
-        return Err(AppError::GameRunning);
-    }
-
     step("starting", "Connecting to Riot Client…");
     // Only look at a client that is already open; never open one just to close it.
     let running = match LocalApi::connect() {
@@ -65,6 +61,12 @@ pub async fn switch_to(
         }
         _ => None,
     };
+
+    // A running game blocks switching to another account, but the account that is already signed in
+    // can open its other games next to it: Riot allows several games on one account at once.
+    if running.is_none() && process::game_running() {
+        return Err(AppError::GameRunning);
+    }
 
     let (api, user) = match running {
         Some(found) => found,
